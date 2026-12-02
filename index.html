@@ -149,6 +149,27 @@ main#stage{grid-template-columns:minmax(0,1fr)}
 .slide .body{padding:18px 44px 10px;display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;min-height:0;overflow:auto}
 .slide .body.one{grid-template-columns:minmax(0,1fr)}
 
+/* slide 6 redesign: what we hear -> what we build */
+.slide .body.hearwrap{display:grid;grid-template-rows:auto 1fr;align-items:stretch;gap:0}
+.hearwrap h1{margin:0}
+.hearstage{display:flex;align-items:center;justify-content:center;padding:clamp(22px,4vh,48px) 0 6px;min-height:0}
+.hear{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);width:min(100%,1120px)}
+.hb{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0;--c:var(--coral)}
+@supports (grid-template-rows:subgrid){.hear{row-gap:0}.hb{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin-bottom:clamp(14px,1.6vw,24px)}.hear>.hb:nth-last-child(-n+3){margin-bottom:0}}
+.hb.b{--c:var(--sky)}.hb.c{--c:var(--mauve)}.hb.d{--c:var(--forest)}.hb.e{--c:#2d4a7a}.hb.f{--c:var(--plum)}
+.hq{flex:1;display:flex;align-items:center;gap:14px;padding:clamp(16px,2.4vh,26px) 22px}
+.hq i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--c)}
+.hb.b .hq i,.hb.c .hq i{color:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.hq svg{width:24px;height:24px}
+.hq b{font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.8vw,27px);line-height:1.1;color:var(--ink)}
+.hs{background:var(--c);padding:clamp(11px,1.6vh,15px) 22px;position:relative}
+.hs::before{content:"";position:absolute;left:44px;top:-9px;border:9px solid transparent;border-top:0;border-bottom-color:var(--c)}
+.hs span{font-size:clamp(14.5px,1.2vw,17.5px);font-weight:500;color:#fff;letter-spacing:.005em}
+.hb.b .hs span,.hb.c .hs span{color:var(--plum-3)}
+@media (max-width:1180px){.hear{grid-template-columns:repeat(2,minmax(0,1fr))}.hear>.hb:nth-last-child(3){margin-bottom:clamp(14px,1.6vw,24px)}}
+@media (max-width:560px){.hear{grid-template-columns:minmax(0,1fr);gap:10px}.hq{padding:12px 14px}.hs{padding:9px 14px}}
+@media (max-height:800px){.hearstage{padding-top:16px}.hq{padding:12px 18px}.hq i{width:38px;height:38px}}
+
 /* six problems / six skills (replaces deck slides 6 and 7) */
 .slide .body.sixwrap{align-content:safe center;align-items:start;gap:22px}
 .sixhead h1{margin-bottom:8px}
@@ -793,25 +814,15 @@ const STEPS = [
 {"act": "The deck", "title": "What is mental fitness?", "img": "deck4", "notes": "<p><em>\"Like going to the gym \u2014 for your team's mental health.\"</em> Don't read the four bullets; pick the one that matches what they told you on the call.</p>", "cue": "", "time": "30 sec"},
 {"act": "The deck", "title": "Why is mental fitness important?", "img": "deck5", "notes": "<p>Pick one number. For HR: <em>\"About $780 to $1,200 per employee per year is walking out the door in preventable stress costs.\"</em> For a broker: <em>\"Prevention returns $6.30 per dollar \u2014 over 50% more than reactive support. That's the story you get to tell your clients.\"</em></p>", "cue": "Sources on the slide: Goh, Pfeffer & Zenios (2015); Deloitte (2024).", "time": "1 min"},
 {
-  act:"The deck", title:"The problems, and what we build against them", dark:false,
+  act:"The deck", title:"What we hear, what we build", dark:false,
   html:()=>`
     <div class="top"><span class="eyebrow">The deck · What we address</span><span class="pill">Six problems, six skills</span></div>
-    <div class="body one sixwrap">
-      <div class="sixhead">
-        <h1>Six problems we hear everywhere. <em>Six skills that answer them.</em></h1>
-        <p class="lead">Each of these is a skill gap before it is a wellness problem — and skills can be taught.</p>
-      </div>
-      <div class="six">
-        <div class="sx a"><b>Burnout &amp; chronic stress</b><span>Recovery habits and emotional resilience</span></div>
-        <div class="sx b"><b>Disconnection &amp; low morale</b><span>Connection, recognition and team alignment</span></div>
-        <div class="sx c"><b>Remote &amp; hybrid strain</b><span>Belonging when the team is spread out</span></div>
-        <div class="sx d"><b>Communication &amp; collaboration</b><span>Listening skills and emotional regulation</span></div>
-        <div class="sx e"><b>Focus &amp; productivity</b><span>Attention training and a settled nervous system</span></div>
-        <div class="sx f"><b>Leadership &amp; change fatigue</b><span>Cognitive flexibility and leadership EQ</span></div>
-      </div>
+    <div class="body one hearwrap">
+      <h1>What we hear. <em>What we build.</em></h1>
+      <div class="hearstage"><div class="hear"><div class="hb a"><div class="hq"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h15v8H3z"/><path d="M18 11h2v2h-2"/><path d="M6 11v2"/></svg></i><b>Burnout</b></div><div class="hs"><span>Recovery &amp; resilience</span></div></div><div class="hb b"><div class="hq"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l-2 2a3 3 0 0 1-4-4l3-3a3 3 0 0 1 4 0"/><path d="M15 9l2-2a3 3 0 0 1 4 4l-3 3a3 3 0 0 1-4 0"/><path d="M8 4v2M4 8h2M16 20v-2M20 16h-2"/></svg></i><b>Low morale</b></div><div class="hs"><span>Connection &amp; recognition</span></div></div><div class="hb c"><div class="hq"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="8" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 9l2.5 6M16 8.5l-2.5 6.5" stroke-dasharray="1.6 2"/></svg></i><b>Remote strain</b></div><div class="hs"><span>Belonging at a distance</span></div></div><div class="hb d"><div class="hq"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11v7H8l-4 3z"/><path d="M15 9h5v7l-3-2h-5v-2"/></svg></i><b>Friction</b></div><div class="hs"><span>Listening &amp; regulation</span></div></div><div class="hb e"><div class="hq"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><b>Scattered focus</b></div><div class="hs"><span>Attention training</span></div></div><div class="hb f"><div class="hq"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></i><b>Change fatigue</b></div><div class="hs"><span>Leadership EQ</span></div></div></div></div>
     </div>
     <div class="foot"><span>www.skillfulmeans.life</span><span>${pg()}</span></div>`,
-  notes:`<p><b>Say it, don't show it:</b> one slide now does the work of two. Six problems on the left of each card, the skill we build on the right. The old slide 6 listed the same six problems with nothing beside them, and the old slide 7 repeated them with solutions.</p><p>Ask: <em>"Which two of these are you hearing most from managers right now?"</em> — and remember the answer for Discovery, where the same six appear as chips and produce the matching programs.</p><p>Read only the rows they named: <em>"Burnout — recovery habits and emotional resilience. Hybrid strain — belonging when the team is spread out."</em> The line under the headline is the thesis of the whole company: a skill gap before it is a wellness problem, and skills can be taught.</p>`,
+  notes:`<p><b>Say it, don't show it:</b> each card is a problem on top and the skill that answers it underneath. Open with the thesis of the whole company, which is no longer printed on the slide: <em>"Each of these is a skill gap before it is a wellness problem, and skills can be taught."</em></p><p>Ask: <em>"Which two of these are you hearing most from managers right now?"</em> Remember the answer for Discovery, where the same six appear as chips and produce the matching programs.</p><p>Talk only through the cards they named. The longer version of each, for when someone asks:</p><ul><li><b>Burnout and chronic stress:</b> recovery habits and emotional resilience.</li><li><b>Disconnection and low morale:</b> connection, recognition and team alignment.</li><li><b>Remote and hybrid strain:</b> belonging when the team is spread out.</li><li><b>Communication and collaboration friction:</b> listening skills and emotional regulation.</li><li><b>Focus and productivity:</b> attention training and a settled nervous system.</li><li><b>Leadership and change fatigue:</b> cognitive flexibility and leadership EQ.</li></ul>`,
   cue:"Don't read all six. Two or three, chosen by what they said, is a conversation; six is a list.", time:"1 min"
 },
 {"act": "The deck", "title": "Our approach", "img": "deck8", "notes": "<p>Four pillars: Workshops introduce; Challenges practice and integrate; Coaching &amp; Leadership EQ integrates systemically; Incentives reinforce. The stat: <em>\"Positive emotions spread through a team like behaviors do. That's why we work with teams, not individuals.\"</em></p>", "cue": "", "time": "45 sec"},
