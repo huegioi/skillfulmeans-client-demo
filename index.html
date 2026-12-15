@@ -576,6 +576,7 @@ main#stage{grid-template-rows:auto 1fr}
 #liveframe{grid-row:2}
 .siteframe .vp.lf{overflow:hidden}
 .vp.lf iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.vp.lf iframe.fit{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
 
 /* ---------- notes drawer ---------- */
 aside#notes{background:var(--paper);border-left:1px solid var(--line);overflow:hidden auto;padding:0;opacity:0;transition:opacity .2s}
@@ -1011,7 +1012,7 @@ const STEPS = [
       <div class="chstage"><div class="bld"><div class="bs"><b><i>1</i>Who and what</b><span>The company and everyone in the room</span></div><div class="bs"><b><i>2</i>What the data says</b><span>Research, your claims, your people</span></div><div class="bs"><b><i>3</i>Impact and stage</b><span>Who it reaches, and the stage that fits</span></div><div class="bs"><b><i>4</i>Program</b><span>Workshops and challenges, matched</span></div><div class="bs"><b><i>5</i>Plan</b><span>A rough plan for the year</span></div><div class="bs"><b><i>6</i>Review and proposal</b><span>Your campaign on one page</span></div></div><div class="chf">The last step is <b>your campaign on one page,</b> ready to send as a proposal.</div></div>
     </div>
     <div class="foot"><span>www.skillfulmeans.life</span><span>${pg()}</span></div>`,
-  notes:`<p><b>This is the campaign builder we drive on the call.</b> Six steps: who we are designing for, what the data says, who it reaches and which stage, the program, a rough plan for the year, then the campaign on one page.</p><p><b>Press Open live: Campaign builder.</b> It needs your sign-in, so it opens in its own tab and not inside this slide. Sign in before the call. It opens on the demo client, Horizon Medical Group. Press <b>Change</b> on the company to start blank for this prospect, and <b>Present</b> to go full screen.</p><p><b>Say it, don't show it:</b> <em>"We don't send you a form. We build it with you, with your numbers on the screen, and you leave the call with the plan."</em></p><p>Creating the proposal on the last step saves it to the CRM. On the demo client it is marked as demo.</p>`,
+  notes:`<p><b>This is the campaign builder we drive on the call.</b> Six steps: who we are designing for, what the data says, who it reaches and which stage, the program, a rough plan for the year, then the campaign on one page.</p><p><b>Press Open live: Campaign builder.</b> It needs your sign-in, so it opens in its own tab and not inside this slide. Sign in before the call. It opens on the demo client, Horizon Medical Group. Press <b>Change</b> on the company to start blank for this prospect, and <b>Present</b> to go full screen.</p><p><b>Say it, don't show it:</b> <em>"We don't send you a form. We build it with you, with your numbers on the screen, and you leave the call with the plan."</em></p><p><b>On a demo, stop at the review step.</b> Creating the proposal saves it to the CRM, and on the demo client it also adds a program to Horizon's portal, so the total on the HR portal steps goes up each time. For a real prospect, press Change first so the proposal is theirs.</p>`,
   cue:"Open the live builder here if the call has time. The six steps on the slide are the fallback.", time:"2 to 3 min"
 },
 {
@@ -1288,6 +1289,23 @@ function frameFor(key,title){
   }
   return fr;
 }
+/* The two portals put their tabs behind a menu button when their page is under 1024px wide,
+   and that is all the frame gives them on a 13-inch laptop or with the notes open. So a portal
+   frame that would be too narrow is drawn at desktop width and scaled down to fit: the tabs the
+   steps tell the presenter to click stay on screen. Phones and very narrow frames keep the
+   portal's own phone layout, where a scaled-down page would be too small to read. */
+const DESK_W=1032, DESK_MIN=.67, DESK_FRAMES=['hrPortal','brokerPortal'];
+function fitFrames(){
+  const host=lfHost(); if(!host) return;
+  const w=host.clientWidth, h=host.clientHeight; if(!w||!h) return;
+  const k=w/DESK_W;
+  host.querySelectorAll('iframe').forEach(fr=>{
+    const fit=DESK_FRAMES.includes(fr.dataset.key) && !SMALL() && w<1024 && k>=DESK_MIN;
+    fr.classList.toggle('fit',fit);
+    fr.style.width=fit?DESK_W+'px':''; fr.style.height=fit?Math.ceil(h/k)+'px':'';
+    fr.style.transform=fit?'scale('+k+')':'';
+  });
+}
 let waitT;
 function paintWait(){
   const s=STEPS[i], w=$('#lfWait'), msg=$('#lfWaitMsg'); clearTimeout(waitT);
@@ -1321,6 +1339,7 @@ function render(){
     $('#lfUrl').textContent=s.url||''; $('#lfTag').textContent=s.tag||'Live site';
     const fr=frameFor(s.frame,s.title);
     lfHost().querySelectorAll('iframe').forEach(f=>f.hidden=(f!==fr));
+    fitFrames();
     slide.innerHTML='';
   }
   else { lf.hidden=true; slide.hidden=false; }
@@ -1647,6 +1666,7 @@ try{ if(localStorage.getItem('skms-demo-notes')==='1' && !SMALL()) app.classList
 $('#lfReload').addEventListener('click',()=>{ const st=STEPS[i]; if(!st.frame) return;
   const fr=lfHost().querySelector(`iframe[data-key="${st.frame}"]`); if(fr) fr.remove(); render(); });
 $('#lfWaitOpen').addEventListener('click',()=>{ const st=STEPS[i]; if(st.frame) openLive(st.frame); });
+try{ new ResizeObserver(()=>fitFrames()).observe(lfHost()); }catch(e){ addEventListener('resize',()=>fitFrames()); }
 setTimeout(preloadFrames,2500);
 </script>
 
