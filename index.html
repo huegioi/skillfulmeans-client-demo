@@ -631,6 +631,50 @@ main#stage{grid-template-rows:auto 1fr}
 }
 /* a screenshot of a real page, inside the same window frame the live pages use */
 .siteframe .vp.snap{background:var(--cream)}
+/* ── the stop slides: the plum cover with the four shapes (the deck's "Mental Fitness for teams").
+   Sizes are in --u, one hundredth of the slide's width (or the matching share of a short slide's height). ── */
+.slide .cv{grid-row:1/-1;position:relative;min-height:0;min-width:0;container-type:size;container-name:cv;background:var(--plum);color:#fff;overflow:hidden}
+.cvin{position:absolute;inset:0;--u:min(1cqw,1.7778cqh);display:grid;grid-template-rows:auto 1fr auto auto;padding:calc(3.4*var(--u)) calc(6.667*var(--u)) calc(3.2*var(--u))}
+.cvhd{display:flex;align-items:center;justify-content:space-between}
+.cv .cvlogo{display:block;height:max(11px,calc(1.35*var(--u)));width:auto;max-width:none;filter:brightness(0) invert(1)}
+.cvpill{font-size:max(8.5px,calc(1.15*var(--u)));font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1;white-space:nowrap;padding:calc(.55*var(--u)) calc(1.2*var(--u));border-radius:999px;background:var(--lime);color:var(--plum)}
+.cvmain{align-self:center;width:calc(54*var(--u));position:relative;z-index:1}
+.cvk{font-size:max(8.5px,calc(1.1*var(--u)));font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:calc(1.2*var(--u))}
+.cv .cvt{margin:0;font-family:var(--serif);font-weight:600;font-size:max(22px,calc(4.6*var(--u)));line-height:1.06;letter-spacing:0;color:#fff;text-wrap:balance}
+.cv .cvs{margin:calc(1.6*var(--u)) 0 0;max-width:calc(46*var(--u));text-wrap:pretty;font-family:var(--serif);font-style:italic;font-size:max(13px,calc(1.75*var(--u)));line-height:1.35;color:var(--mauve)}
+.cv .cvs b{font-weight:600;font-style:italic;color:#fff}
+/* the step's icon, where the cover has its four shapes */
+.cvart{position:absolute;right:calc(8.5*var(--u));top:calc(9.5*var(--u));width:calc(22.8*var(--u));height:calc(24.7*var(--u))}
+.cvart svg{display:block;width:100%;height:100%}
+/* the columns, each marked with one of the shapes */
+.cvcols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:calc(2*var(--u));border-top:1px solid rgba(197,201,232,.28);padding-top:calc(2*var(--u))}
+.cvc{display:flex;flex-direction:column;align-items:flex-start;gap:calc(.7*var(--u));min-width:0;padding:0 calc(1.6*var(--u));border-left:1px solid rgba(197,201,232,.28)}
+.cvc:first-child{padding-left:0;border-left:0}
+.cvc i{font-style:normal;font-size:max(8.5px,calc(.95*var(--u)));font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.25;color:var(--lav);display:flex;align-items:center;flex-wrap:wrap;gap:.6em}
+.cvc b{font-family:var(--serif);font-weight:500;font-size:max(13px,calc(1.7*var(--u)));line-height:1.2;color:#fff;text-wrap:balance}
+.cvc .soon{font-size:.85em;padding:.3em .7em;letter-spacing:.08em}
+.mkb{display:flex;align-items:flex-end;height:max(13px,calc(1.8*var(--u)))}
+.mk{display:block;flex:none;width:calc(1.7*var(--u));height:calc(1.7*var(--u));min-width:12px;min-height:12px}
+.mk.dome{background:var(--mauve);border-radius:50% 50% 0 0/100% 100% 0 0;height:calc(.85*var(--u));min-height:6px}
+.mk.arch{background:var(--sky);border-radius:50% 50% 8% 8%/40% 40% 4% 4%;width:calc(1.3*var(--u));min-width:9px}
+.mk.circ{background:var(--coral);border-radius:50%}
+.mk.sq{background:var(--lime);transform:rotate(12deg);width:calc(1.4*var(--u));height:calc(1.4*var(--u));min-width:10px;min-height:10px}
+.soon-c .mk{background:transparent;border:1.5px dashed var(--mauve)}
+.cvft{display:flex;justify-content:space-between;margin-top:calc(2.4*var(--u));font-size:max(9px,calc(1.15*var(--u)));line-height:1;color:var(--lav)}
+/* narrow (a phone, or a small laptop with the notes open): one column, it scrolls */
+@container cv (max-width:760px){
+  .cvin{display:block;overflow:auto;padding:16px 20px 16px}
+  .cvart{position:static;float:right;width:62px;height:67px;margin:16px 0 6px 14px}
+  .cvmain{width:auto;margin-top:22px}
+  .cv .cvt{font-size:27px}
+  .cv .cvs{font-size:14.5px;max-width:none}
+  .cvcols{grid-auto-flow:row;margin-top:18px;padding-top:4px}
+  .cvc{padding:12px 0;border-left:0;border-bottom:1px solid rgba(197,201,232,.22)}
+  .cvc:last-child{border-bottom:0}
+  .cvc b{font-size:15.5px}
+  .cvc i{font-size:10px}
+  .cvft{margin-top:12px;font-size:10px}
+}
 .vp.snap img{display:block;width:min(100%,1052px);min-width:560px;max-width:none;height:auto;margin:0 auto}
 
 /* ---------- notes drawer ---------- */
@@ -1025,15 +1069,7 @@ const STEPS = [
 },
 {
   act:"1 \u00b7 Onboarding call", stop:1, title:"The onboarding call", dark:false,
-  html:()=>mfSlide({who:true, c1:"42%", kicker:"Stop 1 of 6", t1:"We listen first.", t2:"Then we build it with you.",
-    quote:"You leave this call with <b>a mental fitness campaign</b> built around what your company is facing.",
-    pill:"Where it starts", h1:"On the call", h2:"What we cover",
-    rows:[
-      {svg:mfChip("goal","coral"), a:"Your goals", b:"What you want this to change for your company."},
-      {svg:mfChip("pulse","sky"), a:"What you are facing", b:"Mental health, health and productivity difficulties."},
-      {svg:mfChip("chart","lime"), a:"We assess", b:"What your data and your people tell us."},
-      {svg:mfChip("build","mauve"), a:"We build it with you", b:"A mental fitness campaign that addresses those issues."}
-    ]}),
+  html:()=>stopCover(STOP.call),
   notes:`<p><b>Say it, don't show it:</b> <em>"We start by listening. On this call we learn what your goals are as a company, and what mental health, health and productivity difficulties you are facing. Then we assess, and we work with you to build a mental fitness campaign that addresses those issues."</em></p><p><b>The next screens are that call:</b> what your team is facing, then the builder we use to put the campaign together with you.</p><p><b>Who is on it:</b> you, one leader who will sponsor it, and your broker if they want to join. About forty-five minutes.</p><p><b>Before the call ends</b> we also settle the practical things: the workshop and challenge dates, which leader sends the first announcement, a champion at each location or shift, where your people actually read things (email, Slack, Teams), the prizes, and which of your existing benefits we should point people to in the workshop.</p>`,
   cue:"Ask before you tell. The campaign comes out of their answers.", time:"45 sec"
 },
@@ -1062,14 +1098,7 @@ const STEPS = [
 },
 {
   act:"2 \u00b7 Launch", stop:2, title:"Launch: who does what", dark:false,
-  html:()=>mfSlide({who:true, c1:"42%", kicker:"Stop 2 of 6", t1:"A leader says it first.", t2:"We write the rest.",
-    quote:"What is on a calendar <b>gets attended.</b> What is in an inbox gets forgotten.",
-    pill:"About three weeks out", h1:"Who", h2:"What they do",
-    rows:[
-      {svg:mfChip("mega","forest"), a:"One leader", t:"The first word", b:"Two sentences from a leader, before HR sends anything."},
-      {svg:mfChip("mail","sky"), a:"You", t:"Forward our emails", b:"Written, dated and ready to send."},
-      {svg:mfChip("cal","coral"), a:"Your people", t:"A calendar hold", b:"Then a sign-up with a work email. No password."}
-    ]}),
+  html:()=>stopCover(STOP.launch),
   notes:`<p><b>Say it, don't show it:</b> <em>"The first message comes from a leader, not from HR. One or two sentences: this matters to me, and I hope you will join. When leadership says it first, people hear permission to take the time."</em></p><p>Then the invitation with a calendar hold, a reminder, and the link on the day. We write every one of them and put real dates on each during the onboarding call. The prizes are named in the very first email.</p><p>The next screen is what goes out: the announcement email and the calendar invite.</p>`,
   cue:"Leader first, then HR. The order is the point.", time:"45 sec"
 },
@@ -1087,15 +1116,7 @@ const STEPS = [
 },
 {
   act:"3 \u00b7 First workshop", stop:3, title:"Workshop day: who does what", dark:false,
-  html:()=>mfSlide({who:true, c1:"42%", kicker:"Stop 3 of 6", t1:"One live hour.", t2:"One skill.",
-    quote:"That assessment is <b>your baseline.</b> You only ever see group results.",
-    pill:"Workshop day", h1:"Who", h2:"What they do",
-    rows:[
-      {svg:mfChip("phone","coral"), a:"Your people", t:"Check in on a phone", b:"A two-minute confidential assessment, then the room."},
-      {svg:mfChip("screen","mauve"), a:"Together", t:"Learn one skill", b:"Live, with a real person teaching it."},
-      {svg:mfChip("lead","forest"), a:"Leaders and managers", t:"In the room", b:"It tells people this is a real priority."},
-      {svg:mfChip("eye","sky"), a:"You", t:"Nothing to run", b:"Sign-ins show up in your portal."}
-    ]}),
+  html:()=>stopCover(STOP.workshop),
   notes:`<p><b>Say it, don't show it:</b> <em>"On the day, your people tap the link, check in with a name and a work email, answer a few confidential questions, and they are in the room. That takes about two minutes, and it is how we get a baseline from people who would never fill in a survey on its own."</em></p><p>Leaders and managers attend with everyone else. When people see a leader take part, it tells them this is a real priority and not a nice-to-have.</p><p>The next screen is the check-in itself. Do it live. After that, the survey and a few real slides from a workshop.</p>`,
   cue:"Set up the check-in: the next screen is the best single moment in the demo.", time:"30 sec"
 },
@@ -1116,15 +1137,7 @@ const STEPS = [
 },
 {
   act:"4 \u00b7 14-day challenge", stop:4, title:"The challenge: who does what", dark:false,
-  html:()=>mfSlide({who:true, c1:"42%", kicker:"Stop 4 of 6", t1:"Fourteen days.", t2:"A few minutes each.",
-    quote:"A confidential assessment <b>at the start, at day 14 and a month later.</b> You see group results only.",
-    pill:"The day after the workshop", h1:"Who", h2:"What they do",
-    rows:[
-      {svg:mfChip("phone","coral"), a:"Your people", t:"Lesson day, practice day", b:"A short video, then one thing to try at work."},
-      {svg:mfChip("heart","mauve"), a:"Together", t:"Encourage a colleague", b:"Moderated by a licensed clinician."},
-      {svg:mfChip("lead","forest"), a:"Leaders and managers", t:"In it with the team", b:"Leadership EQ can run in the same weeks."},
-      {svg:mfChip("spark","soon"), a:"Next", t:"My Mental Fitness Plan", b:"Growth and Library, personal to each employee.", soon:true}
-    ]}),
+  html:()=>stopCover(STOP.challenge),
   notes:`<p><b>Say it, don't show it:</b> <em>"The workshop teaches the skill. The challenge is where it becomes a habit. A short lesson one day, a practice day the next, a few minutes each. And the day is not finished until you have encouraged a colleague."</em></p><p>Every challenge is moderated by a licensed clinician. Leaders take part alongside their teams, and when Leadership EQ is in the plan it runs in the same weeks, so everyone is building the same skill at the same time.</p><p><b>Coming soon:</b> My Mental Fitness Plan, each employee's own Growth and Library sections. Say it is coming, not that it is here.</p>`,
   cue:"Then show it live: the sign-up, the community, then a day in the challenge.", time:"45 sec"
 },
@@ -1133,30 +1146,14 @@ const STEPS = [
 {"act": "4 · 14-day challenge", "stop": 4, "title": "A day in the challenge", "site": "challenge", "siteTab": "day", "eyebrow": "Your people's experience \u00b7 One day", "h1": "Five minutes a day, with your team.", "url": "challenges.skillfulmeans.life/app/day/3", "notes": "<p>Scroll this one all the way down. That's the point. Five steps: watch, read, do it in the world, reflect, appreciate.</p><p>Click through it as a participant would: <em>I watched it</em>, <em>I did it</em>, then type a sentence and press <em>Share reflection</em>. The step chips fill in, the points in the top bar go up, and the reflection lands at the top of the Feed.</p><p><em>\"That's a whole day. Five minutes, one change, one post. Fourteen of those and the habit is built, as a team, not alone.\"</em></p><p>Pause on the last step: the day isn't complete until you've encouraged someone else. That is the difference between this and a content library.</p><p><b>Open live</b> opens Day 3 in the real app, where the real video plays. Sign in before the call and enter the <b>Demo True North</b> challenge first, so the top bar shows the demo cohort and not a client's.</p>", "cue": "Brevity is the feature. Let the scroll do the talking.", "time": "2 min", "live": "challengeDay"},
 {
   act:"5 \u00b7 Rewards", stop:5, title:"Rewards: how they work", dark:false,
-  html:()=>mfSlide({who:true, c1:"42%", kicker:"Stop 5 of 6", t1:"Every step earns an entry.", t2:"Kindness wins the box.",
-    quote:"Name the prizes in <b>the very first email.</b>",
-    pill:"All the way through", h1:"Who", h2:"What they get",
-    rows:[
-      {svg:mfChip("tick","lime"), a:"Every step", t:"A raffle entry", b:"For each assessment, the workshop and every challenge day."},
-      {svg:mfChip("heart","coral"), a:"Challenge winners", t:"The most generous", b:"Points reward encouraging others, by design."},
-      {svg:mfChip("globe","mauve"), a:"Everyone, anywhere", t:"Physical or digital", b:"So remote people never miss out."},
-      {svg:mfChip("gift","sky"), a:"You", t:"Nothing to compile", b:"We hold the data and ship the boxes."}
-    ]}),
+  html:()=>stopCover(STOP.rewards),
   notes:`<p><b>Say it, don't show it:</b> <em>"Rewards run through the whole campaign, not just the end. Every step earns a raffle entry: the first assessment, the workshop, each day of the challenge, the closing assessment. So anyone who takes part can win, whether or not they top the standings."</em></p><p>Then the line that lands: <em>"The challenge winners are often the most generous and kind people, by design. Kindness creates psychological safety, and that is what makes teams more effective."</em></p><p>We already hold the participation data, so there is nothing for HR to compile, and we ship the boxes. The next slide shows what is in them.</p>`,
   cue:"The entry rule is the part HR remembers: every step counts.", time:"30 sec"
 },
 {"act": "5 · Rewards", "stop": 5, "title": "Increase participation. Increase results.", "img": "deck11", "notes": "<p>Raffle prizes, challenge prizes, leaderboard grand prizes. Sample digital box $75, physical box $100. <em>\"We already have the participation data, so nothing for you to compile \u2014 we ship the boxes.\"</em></p>", "cue": "Thirty seconds unless they ask. Boxes are the closer, not the pitch.", "time": "30 sec"},
 {
   act:"6 \u00b7 Data and portals", stop:6, title:"Data and portals: who sees what", dark:false,
-  html:()=>{const solo=MODE==='client'; return mfSlide({who:true, c1:"42%", kicker:"Stop 6 of 6", t1:"The same questions again.", t2:"Now you have a before and after.",
-    quote:"Five validated measures: <b>wellbeing, engagement, stress, burnout and connection.</b>",
-    pill:"After the campaign", h1:"Who", h2:"What they see",
-    rows:[
-      {svg:mfChip("chart","sky"), a:"You", t:"Your HR portal", b:"Who took part, and how the group moved."},
-      {svg:mfChip("doc","forest"), a:"Your leadership", t:"One report", b:"Your own numbers, ready for the budget conversation."},
-      {svg:mfChip("link","plum"), a:"Your broker", t:"Their own portal", b:"The same results, without asking you for them.", broker:true},
-      {svg:mfChip("lock","coral"), a:"Your people", t:"Group results only", b:"Never one person's answers."}
-    ].filter(r=>!(solo&&r.broker))});},
+  html:()=>stopCover(STOP.data),
   notes:`<p><b>Say it, don't show it:</b> <em>"At the end your people answer the same short questions they answered at the start. That gives you a before and an after on five validated measures, for your own team, not an industry average."</em></p><p>Three places it lands: your HR portal, a report your leadership can read in two minutes, and your broker's own portal, so the renewal conversation starts from the same numbers. Individual answers never appear anywhere.</p><p>The next screens are the real things: the report, then the portal.</p>`,
   cue:"Say \"group results\" and \"confidential\" out loud.", time:"30 sec"
 },
@@ -1368,6 +1365,60 @@ function mfSlide(o){
     +(o.kicker?'<div class="mfk">'+o.kicker+'</div>':'')+'<h1 class="mft">'+o.t1+'<span>'+o.t2+'</span></h1>'
     +(o.def?'<p class="mfd">'+o.def+'</p>':'')+'<div class="mfsp"></div><p class="mfq">'+o.quote+'</p><div class="mfurl">www.skillfulmeans.life</div></div>'
     +'<div class="mfr"><span class="mfpill">'+o.pill+'</span><div class="mftb"><div class="mfh"><span>'+o.h1+'</span><span>'+o.h2+'</span></div>'+rows+'</div><span class="mfn">'+pg()+'</span></div>'
+    +'</div></div>';
+}
+
+/* ---------- the six stop slides: one set of words, drawn by stopTiles() or stopCover() ---------- */
+const STOP={
+  call:{icon:'call', stop:1, word:'listen', pill:'Where it starts', t1:'We listen first.', t2:'Then we build it with you.',
+    key:'You leave this call with <b>a mental fitness campaign</b> built around what your company is facing.',
+    items:[{who:'Your goals', what:'What you want this to change for your company'},
+           {who:'What you are facing', what:'Mental health, health and productivity difficulties'},
+           {who:'We assess', what:'What your data and your people tell us'},
+           {who:'We build it with you', what:'A mental fitness campaign that addresses those issues'}]},
+  launch:{icon:'launch', stop:2, word:'launch', pill:'About three weeks out', t1:'A leader says it first.', t2:'We write the rest.',
+    key:'What is on a calendar <b>gets attended.</b> What is in an inbox gets forgotten.',
+    items:[{who:'One leader', what:'The first word', line:'Two sentences from a leader, before HR sends anything.'},
+           {who:'You', what:'Forward our emails', line:'Written, dated and ready to send.'},
+           {who:'Your people', what:'A calendar hold', line:'Then a sign-up with a work email. No password.'}]},
+  workshop:{icon:'workshop', stop:3, word:'workshop', pill:'Workshop day', t1:'One live hour.', t2:'One skill.',
+    key:'That assessment is <b>your baseline.</b> You only ever see group results.',
+    items:[{who:'Your people', what:'Check in on a phone', line:'A two-minute confidential assessment, then the room.'},
+           {who:'Together', what:'Learn one skill', line:'Live, with a real person teaching it.'},
+           {who:'Leaders and managers', what:'In the room', line:'It tells people this is a real priority.'},
+           {who:'You', what:'Nothing to run', line:'Sign-ins show up in your portal.'}]},
+  challenge:{icon:'challenge', stop:4, word:'challenge', pill:'The day after the workshop', t1:'Fourteen days.', t2:'A few minutes each.',
+    key:'A confidential assessment <b>at the start, at day 14 and a month later.</b> You see group results only.',
+    items:[{who:'Your people', what:'Lesson day, practice day', line:'A short video, then one thing to try at work.'},
+           {who:'Together', what:'Encourage a colleague', line:'Moderated by a licensed clinician.'},
+           {who:'Leaders and managers', what:'In it with the team', line:'Leadership EQ can run in the same weeks.'},
+           {who:'Next', what:'My Mental Fitness Plan', line:'Growth and Library, personal to each employee.', soon:true}]},
+  rewards:{icon:'rewards', stop:5, word:'rewards', pill:'All the way through', t1:'Every step earns an entry.', t2:'Kindness wins the box.',
+    key:'Name the prizes in <b>the very first email.</b>',
+    items:[{who:'Every step', what:'A raffle entry', line:'For each assessment, the workshop and every challenge day.'},
+           {who:'Challenge winners', what:'The most generous', line:'Points reward encouraging others, by design.'},
+           {who:'Everyone, anywhere', what:'Physical or digital', line:'So remote people never miss out.'},
+           {who:'You', what:'Nothing to compile', line:'We hold the data and ship the boxes.'}]},
+  data:{icon:'data', stop:6, word:'results', pill:'After the campaign', t1:'The same questions again.', t2:'Now you have a before and after.',
+    key:'Five validated measures: <b>wellbeing, engagement, stress, burnout and connection.</b>',
+    items:[{who:'You', what:'Your HR portal', line:'Who took part, and how the group moved.'},
+           {who:'Your leadership', what:'One report', line:'Your own numbers, ready for the budget conversation.'},
+           {who:'Your broker', what:'Their own portal', line:'The same results, without asking you for them.', broker:true},
+           {who:'Your people', what:'Group results only', line:"Never one person's answers."}]}
+};
+const stopItems=d=>d.items.filter(x=>!(MODE==='client'&&x.broker));
+/* one icon per step, built only from the cover's four shapes: the dome, the arch, the circle and the square */
+const STOPICON={"call": "<svg class=\"cvicon\" viewBox=\"0 0 240 260\" role=\"img\" aria-label=\"Two people in conversation\" data-icon=\"call\"><path d=\"M18 194.0A44.0 44.0 0 0 1 106 194.0V256Q106 260 102 260H22Q18 260 18 256Z\" fill=\"#A8C0D8\"/><circle cx=\"62\" cy=\"112\" r=\"27\" fill=\"#E8866A\"/><path d=\"M126 260A52 52 0 0 1 230 260Z\" fill=\"#D4AABE\"/><circle cx=\"178\" cy=\"180\" r=\"25\" fill=\"#E8866A\"/><circle cx=\"150\" cy=\"66\" r=\"40\" fill=\"#D4E84A\"/><rect x=\"165.0\" y=\"90.0\" width=\"22\" height=\"22\" rx=\"0\" fill=\"#D4E84A\" transform=\"rotate(45 176 101)\"/><circle cx=\"132\" cy=\"66\" r=\"5.5\" fill=\"#441D37\"/><circle cx=\"150\" cy=\"66\" r=\"5.5\" fill=\"#441D37\"/><circle cx=\"168\" cy=\"66\" r=\"5.5\" fill=\"#441D37\"/></svg>", "launch": "<svg class=\"cvicon\" viewBox=\"0 0 240 260\" role=\"img\" aria-label=\"A rocket lifting off\" data-icon=\"launch\"><path d=\"M60 158A28 28 0 0 1 116 158Z\" fill=\"#D4AABE\" transform=\"rotate(-90 88 158)\"/><path d=\"M124 158A28 28 0 0 1 180 158Z\" fill=\"#D4AABE\" transform=\"rotate(90 152 158)\"/><path d=\"M88 56.0A32.0 32.0 0 0 1 152 56.0V181Q152 184 149 184H91Q88 184 88 181Z\" fill=\"#A8C0D8\"/><circle cx=\"120\" cy=\"84\" r=\"15\" fill=\"#E8866A\"/><circle cx=\"120\" cy=\"84\" r=\"6\" fill=\"#441D37\"/><rect x=\"105.0\" y=\"190.0\" width=\"30\" height=\"30\" rx=\"0\" fill=\"#D4E84A\" transform=\"rotate(45 120 205)\"/><circle cx=\"90\" cy=\"236\" r=\"13\" fill=\"#C5C9E8\"/><circle cx=\"150\" cy=\"239\" r=\"11\" fill=\"#C5C9E8\"/><circle cx=\"120\" cy=\"250\" r=\"9\" fill=\"#C5C9E8\"/></svg>", "workshop": "<svg class=\"cvicon\" viewBox=\"0 0 240 260\" role=\"img\" aria-label=\"A presenter at a board with people listening\" data-icon=\"workshop\"><rect x=\"102\" y=\"26\" width=\"126\" height=\"92\" rx=\"6\" fill=\"#A8C0D8\"/><path d=\"M128 87.0A9.0 9.0 0 0 1 146 87.0V106Q146 106 146 106H128Q128 106 128 106Z\" fill=\"#441D37\"/><path d=\"M156 73.0A9.0 9.0 0 0 1 174 73.0V106Q174 106 174 106H156Q156 106 156 106Z\" fill=\"#441D37\"/><path d=\"M184 57.0A9.0 9.0 0 0 1 202 57.0V106Q202 106 202 106H184Q184 106 184 106Z\" fill=\"#441D37\"/><circle cx=\"62\" cy=\"92\" r=\"21\" fill=\"#E8866A\"/><path d=\"M36 146.0A26.0 26.0 0 0 1 88 146.0V200Q88 204 84 204H40Q36 204 36 200Z\" fill=\"#D4AABE\"/><path d=\"M71 260A25 25 0 0 1 121 260Z\" fill=\"#C5C9E8\"/><circle cx=\"96\" cy=\"220\" r=\"13\" fill=\"#C5C9E8\"/><path d=\"M125 260A25 25 0 0 1 175 260Z\" fill=\"#C5C9E8\"/><circle cx=\"150\" cy=\"220\" r=\"13\" fill=\"#C5C9E8\"/><path d=\"M179 260A25 25 0 0 1 229 260Z\" fill=\"#C5C9E8\"/><circle cx=\"204\" cy=\"220\" r=\"13\" fill=\"#C5C9E8\"/></svg>", "challenge": "<svg class=\"cvicon\" viewBox=\"0 0 240 260\" role=\"img\" aria-label=\"A path of steps up a hill to a flag\" data-icon=\"challenge\"><circle cx=\"48\" cy=\"82\" r=\"24\" fill=\"#E8866A\"/><path d=\"M8 262A112 112 0 0 1 232 262Z\" fill=\"#D4AABE\"/><circle cx=\"24.9\" cy=\"238.3\" r=\"6.5\" fill=\"#441D37\"/><circle cx=\"35.1\" cy=\"213.0\" r=\"6.5\" fill=\"#441D37\"/><circle cx=\"51.9\" cy=\"191.5\" r=\"6.5\" fill=\"#441D37\"/><circle cx=\"74.0\" cy=\"175.5\" r=\"6.5\" fill=\"#441D37\"/><circle cx=\"99.6\" cy=\"166.1\" r=\"6.5\" fill=\"#441D37\"/><rect x=\"116\" y=\"54\" width=\"6\" height=\"98\" rx=\"3\" fill=\"#F0EDE6\"/><rect x=\"122.0\" y=\"54.0\" width=\"44\" height=\"44\" rx=\"2\" fill=\"#D4E84A\" transform=\"rotate(8 144 76)\"/></svg>", "rewards": "<svg class=\"cvicon\" viewBox=\"0 0 240 260\" role=\"img\" aria-label=\"A gift box with a bow\" data-icon=\"rewards\"><rect x=\"50\" y=\"132\" width=\"140\" height=\"110\" rx=\"6\" fill=\"#E8866A\"/><rect x=\"40\" y=\"104\" width=\"160\" height=\"36\" rx=\"6\" fill=\"#D4AABE\"/><rect x=\"110\" y=\"104\" width=\"20\" height=\"138\" rx=\"2\" fill=\"#D4E84A\"/><circle cx=\"98\" cy=\"82\" r=\"21\" fill=\"#D4E84A\"/><circle cx=\"98\" cy=\"82\" r=\"8\" fill=\"#441D37\"/><circle cx=\"142\" cy=\"82\" r=\"21\" fill=\"#D4E84A\"/><circle cx=\"142\" cy=\"82\" r=\"8\" fill=\"#441D37\"/><rect x=\"110.0\" y=\"88.0\" width=\"20\" height=\"20\" rx=\"0\" fill=\"#D4E84A\" transform=\"rotate(45 120 98)\"/><rect x=\"18.0\" y=\"64.0\" width=\"16\" height=\"16\" rx=\"0\" fill=\"#A8C0D8\" transform=\"rotate(45 26 72)\"/><rect x=\"209.0\" y=\"113.0\" width=\"14\" height=\"14\" rx=\"0\" fill=\"#A8C0D8\" transform=\"rotate(45 216 120)\"/><circle cx=\"206\" cy=\"54\" r=\"7\" fill=\"#C5C9E8\"/></svg>", "data": "<svg class=\"cvicon\" viewBox=\"0 0 240 260\" role=\"img\" aria-label=\"Bars rising from left to right\" data-icon=\"data\"><rect x=\"45.0\" y=\"59.0\" width=\"38\" height=\"38\" rx=\"0\" fill=\"#D4E84A\" transform=\"rotate(12 64 78)\"/><path d=\"M22 190.0A20.0 20.0 0 0 1 62 190.0V241Q62 244 59 244H25Q22 244 22 241Z\" fill=\"#C5C9E8\"/><path d=\"M74 154.0A20.0 20.0 0 0 1 114 154.0V241Q114 244 111 244H77Q74 244 74 241Z\" fill=\"#A8C0D8\"/><path d=\"M126 116.0A20.0 20.0 0 0 1 166 116.0V241Q166 244 163 244H129Q126 244 126 241Z\" fill=\"#D4AABE\"/><path d=\"M178 68.0A20.0 20.0 0 0 1 218 68.0V241Q218 244 215 244H181Q178 244 178 241Z\" fill=\"#E8866A\"/><rect x=\"14\" y=\"248\" width=\"212\" height=\"6\" rx=\"3\" fill=\"#F0EDE6\"/></svg>"};
+/* the plum cover with the four shapes (the deck's "Mental Fitness for teams"); each column is marked with one of the shapes */
+function stopCover(d){
+  const items=stopItems(d), logo=document.querySelector('header img.logo'), mk=['dome','arch','circ','sq'];
+  const cols=items.map((x,k)=>'<div class="cvc'+(x.soon?' soon-c':'')+'"><span class="mkb"><span class="mk '+mk[k%4]+'"></span></span><i>'+x.who+(x.soon?' <em class="soon">Coming soon</em>':'')+'</i><b>'+x.what+'</b></div>').join('');
+  return '<div class="cv"><div class="cvin">'
+    +'<div class="cvhd"><img class="cvlogo" src="'+(logo?logo.src:'')+'" alt="skillfulmeans"><span class="cvpill">'+d.pill+'</span></div>'
+    +'<div class="cvart">'+(STOPICON[d.icon]||'')+'</div>'
+    +'<div class="cvmain"><div class="cvk">Stop '+d.stop+' of 6</div><h1 class="cvt">'+d.t1+'<br>'+d.t2+'</h1><p class="cvs">'+d.key+'</p></div>'
+    +'<div class="cvcols">'+cols+'</div>'
+    +'<div class="cvft"><span>www.skillfulmeans.life</span><span>'+pg()+'</span></div>'
     +'</div></div>';
 }
 
