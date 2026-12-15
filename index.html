@@ -956,30 +956,6 @@ const STEPS = [
 {"act": "The deck", "title": "A sample 90-day campaign", "img": "deck12", "notes": "<p><em>\"Built around your team, not a package.\"</em> Weeks 1\u20132 scope &amp; baseline. Week 3 kickoff workshop. Weeks 4\u20135 the challenge. Weeks 6\u201312 sustain and measure.</p>", "cue": "", "time": "45 sec"},
 {"act": "The deck", "title": "What does it take to move the needle?", "img": "deck13", "notes": "<p>Only if they're past \"is this real\" and into \"what would this cost us.\" <em>\"Most teams start at Foundation \u2014 two workshops and one challenge gets you your first measurable movement.\"</em></p>", "cue": "Quote from the rate card in the campaign builder, never from memory.", "time": "1 min"},
 {
-  act:'Discovery', title:'Discovery: what is your team facing?', dark:false, interactive:'pain',
-  html:()=>`
-    <div class="top"><span class="eyebrow">Discovery</span><span class="pill">Together, on this call</span></div>
-    <div class="body">
-      <div>
-        <h1>What is ${client() ? client() : 'your team'} <em>up against?</em></h1>
-        <p>The patterns we hear most. Tap the ones that sound like ${who()}.</p>
-        <div class="chips" id="chips">${PAIN.map((x,i)=>`<button class="chip" data-i="${i}">${x.p}</button>`).join('')}</div>
-      </div>
-      <div class="rx" id="rx"><div class="k">Recommended programming</div><div class="empty">Tap a pain point to see the match.</div></div>
-    </div>
-    <div class="foot"><span>www.skillfulmeans.life</span><span>${pg()}</span></div>`,
-  notes:`<p><b>Say it, don't show it:</b> <em>"We start with the pain points — stress, burnout, disconnection on a hybrid team, difficult conversations — and match them to the programming that addresses them."</em> The chips update the recommendation as you tap.</p><p>This is a conversation, not a slide. Ask: <em>"What are you hearing most from managers right now?"</em> Click the pain points as they name them — the recommendation builds in front of them.</p><p>Say the outcome, not the title: <em>"So for burnout we'd open with Beyond Burnout, and the recovery challenge is where the daily habits form."</em></p>`,
-  cue:'Two or three matched programs is a campaign; twelve is a catalog.', time:'2–3 min'
-},
-{"act": "Discovery", "title": "Let's take a look at a demo together", "img": "deck14", "notes": "<p>Transition: <em>\"Let's take a look at a demo together \u2014 I'll walk you through exactly what your people see, in the order they see it.\"</em></p><p>From here on, every screen is a working page you can scroll and click. The one's built with sample data \u2014 Lakeside Manufacturing for HR, Horizon Benefits Group for brokers \u2014 so nothing real is exposed on a prospect call. Where a live link is set, the button in the bottom right opens the real platform in a second tab.</p>", "cue": "", "time": "15 sec"},
-{
-  act:"Discovery", title:"Let's build your campaign", frame:'builder', live:['builder','campaignBuilder'], tag:'Live site · build it together',
-  eyebrow:'Discovery · Campaign builder', h1:'Matched to what we just heard, priced on this call.',
-  url:'app.skillfulmeans.life/QuickBuilder',
-  notes:`<p><b>This is the live Quick Builder, the same one brokers send to their clients.</b> It needs no sign-in, which is why it loads inside the slide. Four steps: your details, your goals, the programs, the quote.</p><p><b>Say it, don't show it:</b> <em>"Let's build this together, from the pain points you just named."</em> Type their company and headcount, pick the two or three goals they gave you in Discovery, and let the matched programs and the price come up while they watch.</p><p><b>Before you press the button on the programs step:</b> it sends the details to the CRM as a new inquiry and starts follow-up, then shows the quote. With a prospect, use their real work email and tell them. In rehearsal, stop before the button or use your own email.</p><p><b>The full campaign builder</b> (six steps, ending in the proposal) needs your sign-in, so it cannot open inside a slide. It has its own step under the onboarding call, and <b>Open live: Campaign builder (sign-in)</b> here opens it in its own tab.</p><p><b>This is the fork.</b> Build now when the discovery answers were strong; say <em>"let me give you an overview first, and then we'll build yours"</em> and keep going otherwise; for a broker, keep going, they want the client experience before the plan. The frame keeps what you typed, so you can come back to it at the end.</p>`,
-  cue:"Their company, their headcount, their goals. Two or three programs is a campaign; twelve is a catalog.", time:"3 min"
-},
-{
   act:"The client journey", title:"The map: start to finish", dark:false,
   html:()=>`
     <div class="top"><span class="eyebrow">The client journey · The map</span><span class="pill">Six stops, then it repeats</span></div>
@@ -1000,8 +976,32 @@ const STEPS = [
       <div class="chstage"><div class="ch"><div class="cht r-hr"><div class="who"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>You</span></div><b>Pick the dates</b><p>And the prizes, and a champion at each site.</p></div><div class="cht r-ld"><div class="who"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>One leader</span></div><b>Sponsors it</b><p>Sends the first announcement and shows up.</p></div><div class="cht we"><div class="who"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 9l9 6 9-6"/></svg>SkillfulMeans</span></div><b>Brings the launch kit</b><p>Every email, calendar hold, flyer and sign-up link.</p></div></div><div class="chf">After this call your part is <b>dates, prizes and spreading the word.</b> We run everything else.</div></div>
     </div>
     <div class="foot"><span>www.skillfulmeans.life</span><span>${pg()}</span></div>`;},
-  notes:`<p><b>Say it, don't show it:</b> <em>"We start with one call, about forty-five minutes, with you, one leader who will sponsor it, and your broker if they want to join. On that call we build the campaign together, and we leave with real dates on the calendar."</em></p><p>What gets decided on the call: who it is for, what your data says, the stage and the program (the next screen is the builder we use for that). Then the workshop and challenge dates, which leader sends the first announcement, a champion at each location or shift, where your people actually read things (email, Slack, Teams), the prizes, and which of your existing benefits we should point people to in the workshop.</p>`,
+  notes:`<p><b>Say it, don't show it:</b> <em>"We start with one call, about forty-five minutes, with you, one leader who will sponsor it, and your broker if they want to join. On that call we build the campaign together, and we leave with real dates on the calendar."</em></p><p>What gets decided on the call: who it is for, what your data says, the stage and the program (the next screens are that conversation, ending with the builder we use). Then the workshop and challenge dates, which leader sends the first announcement, a champion at each location or shift, where your people actually read things (email, Slack, Teams), the prizes, and which of your existing benefits we should point people to in the workshop.</p>`,
   cue:"The fear here is workload. Name what HR does, then name everything they don't.", time:"45 sec"
+},
+{
+  act:"1 \u00b7 Onboarding call", stop:1, title:'Discovery: what is your team facing?', dark:false, interactive:'pain',
+  html:()=>`
+    <div class="top"><span class="eyebrow">Discovery</span><span class="pill">Together, on this call</span></div>
+    <div class="body">
+      <div>
+        <h1>What is ${client() ? client() : 'your team'} <em>up against?</em></h1>
+        <p>The patterns we hear most. Tap the ones that sound like ${who()}.</p>
+        <div class="chips" id="chips">${PAIN.map((x,i)=>`<button class="chip" data-i="${i}">${x.p}</button>`).join('')}</div>
+      </div>
+      <div class="rx" id="rx"><div class="k">Recommended programming</div><div class="empty">Tap a pain point to see the match.</div></div>
+    </div>
+    <div class="foot"><span>www.skillfulmeans.life</span><span>${pg()}</span></div>`,
+  notes:`<p><b>Say it, don't show it:</b> <em>"We start with the pain points — stress, burnout, disconnection on a hybrid team, difficult conversations — and match them to the programming that addresses them."</em> The chips update the recommendation as you tap.</p><p>This is a conversation, not a slide. Ask: <em>"What are you hearing most from managers right now?"</em> Click the pain points as they name them — the recommendation builds in front of them.</p><p>Say the outcome, not the title: <em>"So for burnout we'd open with Beyond Burnout, and the recovery challenge is where the daily habits form."</em></p>`,
+  cue:'Two or three matched programs is a campaign; twelve is a catalog.', time:'2–3 min'
+},
+{"act": "1 \u00b7 Onboarding call", "stop": 1, "title": "Let's take a look at a demo together", "img": "deck14", "notes": "<p>Transition: <em>\"Let's take a look at a demo together \u2014 I'll walk you through exactly what your people see, in the order they see it.\"</em></p><p>From here on, every screen is a working page you can scroll and click. The one's built with sample data \u2014 Lakeside Manufacturing for HR, Horizon Benefits Group for brokers \u2014 so nothing real is exposed on a prospect call. Where a live link is set, the button in the bottom right opens the real platform in a second tab.</p>", "cue": "", "time": "15 sec"},
+{
+  act:"1 \u00b7 Onboarding call", stop:1, title:"Let's build your campaign", frame:'builder', live:['builder','campaignBuilder'], tag:'Live site · build it together',
+  eyebrow:'Discovery · Campaign builder', h1:'Matched to what we just heard, priced on this call.',
+  url:'app.skillfulmeans.life/QuickBuilder',
+  notes:`<p><b>This is the live Quick Builder, the same one brokers send to their clients.</b> It needs no sign-in, which is why it loads inside the slide. Four steps: your details, your goals, the programs, the quote.</p><p><b>Say it, don't show it:</b> <em>"Let's build this together, from the pain points you just named."</em> Type their company and headcount, pick the two or three goals they gave you in Discovery, and let the matched programs and the price come up while they watch.</p><p><b>Before you press the button on the programs step:</b> it sends the details to the CRM as a new inquiry and starts follow-up, then shows the quote. With a prospect, use their real work email and tell them. In rehearsal, stop before the button or use your own email.</p><p><b>The full campaign builder</b> (six steps, ending in the proposal) needs your sign-in, so it cannot open inside a slide. It is the next step, and <b>Open live: Campaign builder (sign-in)</b> here opens it in its own tab.</p><p><b>This is the fork.</b> Build now when the discovery answers were strong; say <em>"let me give you an overview first, and then we'll build yours"</em> and keep going otherwise; for a broker, keep going, they want the client experience before the plan. The frame keeps what you typed, so you can come back to it at the end.</p>`,
+  cue:"Their company, their headcount, their goals. Two or three programs is a campaign; twelve is a catalog.", time:"3 min"
 },
 {
   act:"1 · Onboarding call", stop:1, title:"The campaign builder", dark:false, live:['campaignBuilder'],
